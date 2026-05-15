@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# 数据 (不上传原始数据)
+data/raw/*
+data/processed/*
+data/sensor/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/sensor/.gitkeep
+
+# 模型权重
+outputs/weights/*
+!outputs/weights/.gitkeep
+
+# 日志
+outputs/logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+pgdata/
+influxdata/
+
+# 环境变量
+.env

@@ -1,0 +1,37 @@
+# Docker Compose — 试验数据库本地环境
+# 启动: docker compose up -d
+# 停止: docker compose down
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: hami_postgres
+    environment:
+      POSTGRES_DB: hami_melon
+      POSTGRES_USER: hami_admin
+      POSTGRES_PASSWORD: change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/01_tables_postgres.sql:/docker-entrypoint-initdb.d/01_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hami_admin -d hami_melon"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  influxdb:
+    image: quay.io/influxdata/influxdb3-core:latest
+    container_name: hami_influxdb
+    environment:
+      INFLUXDB3_AUTH_TOKEN: change_me_influx_token
+    ports:
+      - "8181:8181"
+    volumes:
+      - influxdata:/root/.influxdb3
+    command: serve --object-store memory
+
+volumes:
+  pgdata:
+  influxdata:

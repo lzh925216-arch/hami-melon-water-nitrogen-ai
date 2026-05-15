@@ -1,0 +1,20 @@
+-- ============================================================
+-- InfluxDB 3 — 土壤传感器时序数据 schema 参考
+-- ============================================================
+
+-- 数据库: hami_melon_sensors
+
+-- Measurement 1: soil_moisture
+-- Tags:   plot_id (W0N0_R1..W3N3_R3), depth (10cm/20cm/40cm)
+-- Fields: moisture (m³/m³), temperature (°C), ec (dS/m)
+-- Time:    sensor timestamp (15min intervals)
+
+-- Measurement 2: weather_station
+-- Tags:   source
+-- Fields: air_temp, humidity, solar_radiation, wind_speed, rainfall, atm_pressure
+-- Time:    hourly
+
+-- Measurement 3: irrigation_events
+-- Tags:   plot_id
+-- Fields: amount_mm, duration_min
+-- Time:    operation timestamp
