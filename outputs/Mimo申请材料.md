@@ -96,7 +96,7 @@ Agent 自动翻译为：数据库查询 → 模型推理 → 传感器数据提�
 
 ## 六、项目开源地址
 
-GitHub: [待填入]
+GitHub: https://github.com/lzh925216-arch/hami-melon-water-nitrogen-ai
 
 项目包含：完整深度学习模型代码（双头分类 + LCPF-Net）、3 个 Claude Code Agent Skill、PostgreSQL + InfluxDB 数据库 Schema、Docker 一键部署环境、数据预处理与训练脚本。
 
